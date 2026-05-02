@@ -1,0 +1,11 @@
+.codex
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+out/
+audio-md/
+pdf/
+video/

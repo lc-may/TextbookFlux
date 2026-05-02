@@ -1,0 +1,58 @@
+# Knowledge Agent LLM configuration
+#
+# Format: key=value. Lines starting with # are comments.
+# This file is safe to commit. Keep API keys in environment variables instead:
+#   export BASIC_OPENAI_API_KEY=...
+#   export ADVANCED_OPENAI_API_KEY=...
+#
+# DeepSeek V4 (OpenAI-compatible Chat Completions)
+# - BASE URL (OpenAI): https://api.deepseek.com
+# - Models: deepseek-v4-flash | deepseek-v4-pro
+# - Context length ~1M tokens; max completion ~384K tokens (Json Output / tool calls supported).
+# - Thinking: non-thinking and thinking modes; per-session keys below. With CLI --thinking-mode=auto,
+#   basic-thinking-mode / advanced-thinking-mode apply; otherwise optional global thinking-mode fallback.
+# - reasoning-effort is sent only when that session has thinking enabled (see llm_client._complete).
+
+# ------------------------------
+# Basic session (DeepSeek-V4-Flash)
+# ------------------------------
+basic-api-key=
+basic-base-url=https://api.deepseek.com
+basic-model=deepseek-v4-flash
+basic-max-tokens=131072
+basic-thinking-mode=disabled
+basic-reasoning-effort=high
+
+# ------------------------------
+# Advanced session (DeepSeek-V4-Pro)
+# ------------------------------
+advanced-api-key=
+advanced-base-url=https://api.deepseek.com
+advanced-model=deepseek-v4-pro
+advanced-max-tokens=262144
+advanced-thinking-mode=enabled
+advanced-reasoning-effort=max
+
+# Optional fallback when --thinking-mode=auto and a session has no *-thinking-mode line.
+thinking-mode=disabled
+
+# Retry count for malformed JSON output. Applies to both sessions.
+max-json-retries=3
+
+# ------------------------------
+# history_content pipeline levels
+# ------------------------------
+profile-level=basic
+knowledge-level=basic
+section-plan-level=basic
+podcast-level=basic
+ppt-level=basic
+
+# ------------------------------
+# knowledge_report pipeline levels
+# ------------------------------
+extraction-level=basic
+event-expansion-level=basic
+importance-calibration-level=advanced
+causality-level=advanced
+mindmap-level=advanced

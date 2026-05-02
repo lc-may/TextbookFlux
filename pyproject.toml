@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mineru-pdf-parser"
+version = "0.1.0"
+description = "Batch parse local PDF files with the MinerU precise parsing API."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "dashscope",
+    "lameenc",
+    "openai",
+    "requests",
+]
+
+[project.scripts]
+mineru-parse-pdfs = "mineru_pdf_parser.cli:main"
+mineru-extract-knowledge = "knowledge_agent.cli:main"
+history-content-build = "knowledge_agent.history_content_cli:main"
+qwen-tts-podcast = "qwen_tts_podcast.cli:main"
+qwen-tts-podcast-seperation = "qwen_tts_podcast_seperation.cli:main"
+build-podcast-video = "podcast_video.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

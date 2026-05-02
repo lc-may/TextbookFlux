@@ -1,0 +1,11 @@
+# MinerU token configuration.
+#
+# This file is safe to commit without secrets.
+# Preferred local setup:
+#   export MINERU_API_TOKEN=...
+#
+# Optional file-based setup for one-off local runs:
+#   1. Put the raw token on its own line, or
+#   2. Set MINERU_API_TOKEN=<token> below.
+#
+MINERU_API_TOKEN=
